@@ -1,0 +1,251 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aplikasi Himpunan dan Logika</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    margin: 0;
+    color: #1e293b;
+}
+
+header {
+    background: #172554;
+    color: white;
+    padding: 25px;
+    text-align: center;
+}
+
+nav {
+    background: #1e40af;
+    padding: 15px;
+    text-align: center;
+}
+
+nav button {
+    margin: 5px;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+main {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px #ccc;
+}
+
+input, select {
+    padding: 12px;
+    width: 90%;
+    margin: 8px 0;
+}
+
+.action {
+    background: #2563eb;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.page { display: none; }
+.page.active { display: block; }
+
+footer {
+    background: #172554;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>HIMPUNAN & LOGIKA</h1>
+    <p>Aplikasi Pembelajaran Matematika</p>
+</header>
+
+<nav>
+    <button onclick="buka('beranda')">Beranda</button>
+    <button onclick="buka('himpunan')">Himpunan</button>
+    <button onclick="buka('operasi')">Operasi Himpunan</button>
+    <button onclick="buka('logika')">Logika</button>
+    <button onclick="buka('tabel')">Tabel Kebenaran</button>
+</nav>
+
+<main>
+
+<section id="beranda" class="page active">
+    <div class="card">
+        <h2>Selamat Datang!</h2>
+        <p>Selamat datang di aplikasi pembelajaran Himpunan dan Logika.</p>
+        <p>Aplikasi ini membantu pengguna memahami konsep himpunan dan logika matematika melalui pembelajaran interaktif.</p>
+    </div>
+</section>
+
+<section id="himpunan" class="page">
+    <div class="card">
+        <h2>Materi Himpunan</h2>
+        <p>Himpunan adalah kumpulan objek yang terdefinisi dengan jelas.</p>
+        <p>Contoh: A = {1, 2, 3, 4, 5}</p>
+        <p>Jenis himpunan:</p>
+        <ul>
+            <li>Himpunan kosong</li>
+            <li>Himpunan semesta</li>
+            <li>Himpunan bagian</li>
+            <li>Himpunan berhingga</li>
+            <li>Himpunan tak berhingga</li>
+        </ul>
+    </div>
+</section>
+
+<section id="operasi" class="page">
+    <div class="card">
+        <h2>Kalkulator Operasi Himpunan</h2>
+        <p>Masukkan anggota himpunan dengan pemisah koma.</p>
+
+        <label>Himpunan A</label><br>
+        <input id="A" placeholder="Contoh: 1,2,3"><br>
+
+        <label>Himpunan B</label><br>
+        <input id="B" placeholder="Contoh: 2,3,4"><br>
+
+        <select id="jenis">
+            <option value="gabungan">Gabungan A ∪ B</option>
+            <option value="irisan">Irisan A ∩ B</option>
+            <option value="selisih">Selisih A - B</option>
+        </select><br>
+
+        <button class="action" onclick="hitung()">Hitung</button>
+        <h3 id="hasil">Hasil akan muncul di sini.</h3>
+    </div>
+</section>
+
+<section id="logika" class="page">
+    <div class="card">
+        <h2>Materi Logika Matematika</h2>
+        <p>Logika matematika mempelajari pernyataan yang memiliki nilai benar atau salah.</p>
+        <ul>
+            <li>Negasi: ¬p</li>
+            <li>Konjungsi: p ∧ q</li>
+            <li>Disjungsi: p ∨ q</li>
+            <li>Implikasi: p → q</li>
+            <li>Biimplikasi: p ↔ q</li>
+        </ul>
+    </div>
+</section>
+
+<section id="tabel" class="page">
+    <div class="card">
+        <h2>Tabel Kebenaran</h2>
+        <label>Pilih operasi logika:</label><br>
+
+        <select id="logika">
+            <option value="and">Konjungsi (AND)</option>
+            <option value="or">Disjungsi (OR)</option>
+            <option value="implikasi">Implikasi</option>
+            <option value="biimplikasi">Biimplikasi</option>
+        </select><br>
+
+        <button class="action" onclick="buatTabel()">Buat Tabel</button>
+
+        <div id="tabelHasil"></div>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <p>© 2026 Aplikasi Himpunan dan Logika</p>
+    <p>Media Pembelajaran Matematika</p>
+</footer>
+
+<script>
+function buka(id) {
+    document.querySelectorAll('.page').forEach(function(p) {
+        p.classList.remove('active');
+    });
+
+    document.getElementById(id).classList.add('active');
+}
+
+function hitung() {
+    let A = document.getElementById('A').value.split(',').map(x => x.trim()).filter(x => x !== '');
+    let B = document.getElementById('B').value.split(',').map(x => x.trim()).filter(x => x !== '');
+
+    if (A.length === 0 || B.length === 0) {
+        document.getElementById('hasil').textContent = 'Masukkan anggota A dan B terlebih dahulu.';
+        return;
+    }
+
+    A = [...new Set(A)];
+    B = [...new Set(B)];
+
+    let jenis = document.getElementById('jenis').value;
+    let hasil = [];
+
+    if (jenis === 'gabungan') {
+        hasil = [...new Set([...A, ...B])];
+    } else if (jenis === 'irisan') {
+        hasil = A.filter(x => B.includes(x));
+    } else {
+        hasil = A.filter(x => !B.includes(x));
+    }
+
+    document.getElementById('hasil').textContent =
+        'Hasil = {' + hasil.join(', ') + '}';
+}
+
+function buatTabel() {
+    let jenis = document.getElementById('logika').value;
+
+    let baris = [
+        [true, true],
+        [true, false],
+        [false, true],
+        [false, false]
+    ];
+
+    let html = '<table border="1" cellpadding="12" width="100%">';
+    html += '<tr><th>p</th><th>q</th><th>Hasil</th></tr>';
+
+    baris.forEach(function([p,q]) {
+        let hasil;
+
+        if (jenis === 'and') hasil = p && q;
+        if (jenis === 'or') hasil = p || q;
+        if (jenis === 'implikasi') hasil = !p || q;
+        if (jenis === 'biimplikasi') hasil = p === q;
+
+        html += '<tr><td>' + (p ? 'B' : 'S') +
+                '</td><td>' + (q ? 'B' : 'S') +
+                '</td><td>' + (hasil ? 'Benar' : 'Salah') +
+                '</td></tr>';
+    });
+
+    html += '</table>';
+
+    document.getElementById('tabelHasil').innerHTML = html;
+}
+</script>
+
+</body>
+</html>
